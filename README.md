@@ -80,7 +80,7 @@ analyses/                 tables and revision analyses (write to output/tables, 
   pbvi_bounds_and_gap.R   converged PBVI, value-of-information bracket, and the
                           MDP-POMDP gap at perfect SensorNoisy accuracy (Sections 4.8, 5.3)
   fidelity_reward.R       MDP, POMDP, QMDP, myopic belief, k-Step and MCDA under a reward
-                          based on the restoration of fidelity (Supplementary S6.10)
+                          based on the restoration of fidelity (Section 5.7)
   state_diagnostics.R     occupancy over time; where the POMDP's action mismatches occur
   revision_analyses.R     CT-approximation error, PBVI initialisation, myopic/QMDP,
                           held-out causal O, misspecified/correlated observations,
@@ -126,6 +126,7 @@ output/                   everything generated (git-ignored)
 | Fig. `fig:sensitivity` (`fig04_sensitivity_analysis.pdf`) | `figures/fig04_sensitivity_analysis.R` (panel C from `table5_final.R`) | `figures/` |
 | Fig. `fig:action_mismatch` (`fig06_action_mismatch.pdf`) | `figures/fig06_action_mismatch.R` (needs `table5_final.R` output) | `figures/` |
 | Closed-loop repair times and controller comparison on the six-module twin | `analyses/closed_loop/run_closed_loop.R` | `closed_loop/` |
+| Recalibration of A, O and rho from closed-loop runs (Section 5.8, Table 8) | `analyses/closed_loop/cl_recalibrate.R` (step `recalibrate` of `run_closed_loop.R`) | `closed_loop/recalibration_*` |
 | Supp. fig. `fig:pbvi_convergence` (`PBVI_Convergence.pdf`) | `analyses/Revision_PBVI_Convergence.R` + `figures/Revision_Replot.R` | `figures/` |
 | Supp. fig. `fig:trajectory` (`fig01_trajectory.pdf`) | `figures/fig01_trajectory.R` | `figures/` |
 | Supp. fig. `fig:state_occupancy` (`fig02_state_occupancy.pdf`) | `figures/regen_figures.R` | `figures/` |

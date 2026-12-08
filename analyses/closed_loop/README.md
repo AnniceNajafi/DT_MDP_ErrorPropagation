@@ -10,6 +10,7 @@ The decision model is loaded unchanged from `R/POMDPFormulation.R` (via `load_co
 | `verify.R` | Checks that the stepwise twin with no actions reproduces `simulate_with_faults_pipe()` (max abs difference about 5e-14 on all six residuals, seeds 11 and 111), and prints calibration diagnostics. |
 | `cl_repair.R` | Repair-time experiment (comment 6), giving `repair_runs*.csv` and `repair_summary*.csv`. |
 | `cl_closed_loop.R` | Closed-loop controller comparison (comment 8), giving `closed_loop_{runs,summary,paired}*.csv` and `closed_loop_results*.rds`. |
+| `cl_recalibrate.R` | Recalibration from closed-loop data (Section 5.8): A^(NoAction) from the true regime sequences of the randomized schedule without intervention (calibration seeds 600001-600500, Laplace smoothing 1e-3), O from the causal decoder on the same runs, rho from the censored geometric MLE of `repair_summary.csv`; re-solves the MDP and PBVI under R and R_fid (c = 0.1) and runs the original and recalibrated controllers (and a POMDP that holds each intervention for its measured mean repair time) on the evaluation seeds. Writes `recalibration_{model.rds,closed_loop.csv,summary.csv,summary.txt}`. |
 | `run_closed_loop.R` | Reruns everything (called by `run_all.R`, step `closed_loop`). Total wall time is about 25 min with 8-10 parallel workers; `--quick` uses 20 seeds per experiment. |
 
 ## Twin, faults and decoder

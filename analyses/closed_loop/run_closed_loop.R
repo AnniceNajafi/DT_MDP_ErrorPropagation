@@ -32,7 +32,8 @@ jobs <- list(
   list("cl_aonly",     "cl_closed_loop.R", c(CL_N = n_cl, CL_VARIANT = "aonly")),
   list("cl_rawdecoder","cl_closed_loop.R", c(CL_N = n_cl, CL_DEC_EPS = "0", CL_TAG = "_rawdecoder")),
   list("cl_Wbc2s",     "cl_closed_loop.R", c(CL_N = n_cl, CL_CFG = "W_bc=100", CL_TAG = "_Wbc2s")),
-  list("cl_Wrp4s",     "cl_closed_loop.R", c(CL_N = n_cl, CL_CFG = "W_rp=200", CL_TAG = "_Wrp4s"))
+  list("cl_Wrp4s",     "cl_closed_loop.R", c(CL_N = n_cl, CL_CFG = "W_rp=200", CL_TAG = "_Wrp4s")),
+  list("recalibrate",  "cl_recalibrate.R", c(CL_N = n_cl))   # needs repair_summary.csv (step "repair")
 )
 
 reset <- c("CL_N", "CL_N_REPAIR", "CL_CFG", "CL_TAG", "CL_VARIANT", "CL_DEC_EPS")

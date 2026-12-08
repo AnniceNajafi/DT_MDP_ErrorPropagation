@@ -1,7 +1,7 @@
 #fig04_sensitivity_analysis.R: Fig. fig:sensitivity. Panels A and B rerun the sweeps of the
 #earlier figures/regen_figures.R (same seeds and settings: 300 trajectories, T = 15 s, PBVI with
-#80 random belief points and 300 iterations); panel C uses the Table 5 means
-#(analyses/table5_final.R, 2,000 trajectories, T = 20 s; run it first). Larger fonts and a shared legend.
+#80 random belief points and 300 iterations). The policy means of Table 5 are not repeated here.
+#Larger fonts and a shared legend.
 #Usage (repository root): Rscript figures/fig04_sensitivity_analysis.R
 local({ r <- Sys.getenv("DTMDP_ROOT"); if (!nzchar(r)) { r <- getwd()
   while (!file.exists(file.path(r, "R", "paths.R")) && dirname(r) != r) r <- dirname(r) }
@@ -113,10 +113,6 @@ sw <- readRDS(cache); obs_results <- sw$obs_results; repair_results <- sw$repair
 pol <- c("Optimal MDP", "POMDP (PBVI)", "MCDA (TOPSIS)", "No Intervention")
 palette_policy <- c("Optimal MDP" = "#213C51", "POMDP (PBVI)" = "#574964",
                     "MCDA (TOPSIS)" = "#5A7863", "No Intervention" = "darkred")
-tb <- read.csv(out_path("table5_final", "PolicySummaryTable.csv"))
-voi_data <- data.frame(policy = factor(pol, levels = pol),
-                       mean_ret = tb$MeanReward[match(pol, tb$Policy)],
-                       se = tb$SEReward[match(pol, tb$Policy)])
 theme_paper <- theme(
   panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
   panel.background = element_blank(), axis.line = element_line(colour = "black"),
@@ -140,19 +136,9 @@ p4b <- ggplot(repair_results, aes(lambda, mean_reward, colour = policy, fill = p
   scale_x_continuous(breaks = seq(0.2, 1.0, 0.2)) +
   labs(tag = "B", title = "Repair probability scale", x = expression(lambda ~ "(scale on" ~ rho[a*","*s] * ")"),
        y = "Mean discounted return", colour = "Policy", fill = "Policy") + theme_paper
-p4c <- ggplot(voi_data, aes(policy, mean_ret, fill = policy)) +
-  geom_col(width = 0.6, alpha = 0.9) +
-  geom_errorbar(aes(ymin = mean_ret - 1.96 * se, ymax = mean_ret + 1.96 * se), width = 0.15) +
-  geom_hline(yintercept = 0, linewidth = 0.4) +
-  geom_text(aes(label = sprintf("%.1f", mean_ret), vjust = ifelse(mean_ret >= 0, -0.9, 1.9)), size = 4.3, fontface = "bold") +
-  scale_fill_manual(values = palette_policy, guide = "none") +
-  scale_y_continuous(limits = c(min(0, floor((min(voi_data$mean_ret) - 15) / 25) * 25), 110),
-                     breaks = seq(-100, 100, 25), expand = c(0, 0)) +
-  labs(tag = "C", title = "Mean discounted return (Table 5 runs)", x = NULL, y = "Mean discounted return") +
-  theme_paper
-p <- ((p4a | p4b) / p4c) + plot_layout(heights = c(1, 0.85), guides = "collect") &
+p <- (p4a | p4b) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
-ggsave(fig_out, p, width = 10, height = 8, device = if (capabilities("cairo")) cairo_pdf else "pdf")
+ggsave(fig_out, p, width = 10, height = 4.6, device = if (capabilities("cairo")) cairo_pdf else "pdf")
 cat("saved", fig_out, "
 ")
 print(obs_results); print(repair_results)
